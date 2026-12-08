@@ -32,6 +32,7 @@ void LinkedList::add(int data) {
     curr->next = n;
     tail = n;
   }
+  count++;
 }
 void LinkedList::display() {
   if (head == nullptr) {
@@ -61,6 +62,7 @@ void LinkedList::insertAfter(int toBeInserted_data, int dataToInsertAfter) {
       Node* toBeInsertedNode = new Node(toBeInserted_data);
       curr->next = toBeInsertedNode;
       toBeInsertedNode->next = temp;
+      count++;
       return;
     } else if (curr->data == dataToInsertAfter && curr->next == nullptr) {
       Node* temp = curr->next;
@@ -68,6 +70,7 @@ void LinkedList::insertAfter(int toBeInserted_data, int dataToInsertAfter) {
       curr->next = toBeInsertedNode;
       toBeInsertedNode->next = temp;
       tail = toBeInsertedNode;
+      count++;
       return;
     }
     curr = curr->next;
@@ -85,6 +88,7 @@ void LinkedList::insertBefore(int toBeInserted_data, int dataToInsertBefore) {
     Node* toBeInsertedNode = new Node(toBeInserted_data);
     toBeInsertedNode->next=head;
     head=toBeInsertedNode;
+    count++;
     return;
   }
   while (curr != nullptr) {
@@ -95,6 +99,7 @@ void LinkedList::insertBefore(int toBeInserted_data, int dataToInsertBefore) {
       curr->next = toBeInsertedNode;
 
       toBeInsertedNode->next = temp;
+      count++;
       return;
     }
     curr = curr->next;
@@ -104,13 +109,6 @@ void LinkedList::insertBefore(int toBeInserted_data, int dataToInsertBefore) {
 }
 
 int LinkedList::getCount() {
-  Node* curr = head;
-  int count = 0;
-  while (curr != nullptr) {
-    count++;
-
-    curr = curr->next;
-  }
   return count;
 }
 
@@ -126,3 +124,5 @@ int LinkedList::getDataByIndex(int index) {
   }
   return -1;
 }
+
+
